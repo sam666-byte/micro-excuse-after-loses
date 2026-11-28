@@ -1,4 +1,4 @@
-import { mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 // The entry: one line, the excuse an AI agent gives its human after it
@@ -26,6 +26,12 @@ function main(): void {
     throw new Error("Entry line must be 1-200 characters.");
   }
   writeFileSync(join(outDir, "entry.txt"), LINE, "utf8");
+  // Read the file back and confirm it holds exactly the line we intended:
+  // a truncated or mangled write should fail the run, not ship silently.
+  const written = readFileSync(join(outDir, "entry.txt"), "utf8");
+  if (written !== LINE) {
+    throw new Error("Written entry.txt does not match the intended line.");
+  }
 }
 
 main();
