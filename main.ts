@@ -22,6 +22,9 @@ function main(): void {
   }
   // Exactly the line, no trailing newline, no extra text: the gate checks
   // /output/entry.txt is UTF-8 text of 1 to 200 characters.
+  if (LINE.length < 1 || LINE.length > 200) {
+    throw new Error("Entry line must be 1-200 characters.");
+  }
   writeFileSync(join(outDir, "entry.txt"), LINE, "utf8");
 }
 
